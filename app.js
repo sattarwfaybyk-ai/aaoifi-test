@@ -103,6 +103,24 @@ document.addEventListener("DOMContentLoaded", () => {
     chatHistory: []
   };
 
+  // URL Hash or Param auto-configuration for API Key (#api=sk-or-... or ?api=sk-or-...)
+  try {
+    const hash = window.location.hash;
+    const urlParams = new URLSearchParams(window.location.search);
+    let incomingKey = urlParams.get("api") || urlParams.get("key");
+    if (!incomingKey && hash) {
+      const match = hash.match(/(?:api|key)=([^&]+)/i);
+      if (match) incomingKey = decodeURIComponent(match[1]);
+    }
+    if (incomingKey && incomingKey.trim().startsWith("sk-or-")) {
+      state.apiKey = incomingKey.trim();
+      localStorage.setItem("openrouter_api_key", state.apiKey);
+      history.replaceState(null, "", window.location.pathname);
+    }
+  } catch (e) {
+    console.error("Auto key config error:", e);
+  }
+
   // DOM Views
   const views = {
     home: document.getElementById("view-home"),
