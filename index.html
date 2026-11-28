@@ -24,13 +24,19 @@
           </div>
         </div>
         <div class="header-right">
-          <button type="button" class="header-btn" id="btn-theme-toggle" aria-label="Mavzuni o'zgartirish" title="Kunduzgi / Tungi rejim">
-            <span id="theme-toggle-icon">☀️</span>
-            <span id="theme-toggle-text">Kunduz</span>
-          </button>
+          <!-- 2-Segment Dual Pill Theme Switcher -->
+          <div class="theme-switch-pill" id="theme-switch-wrap">
+            <button type="button" class="theme-pill-btn" id="pill-theme-light" title="Kunduzgi yorqin rejim">
+              <span>☀️</span>
+              <span id="label-theme-light">Kunduz</span>
+            </button>
+            <button type="button" class="theme-pill-btn active" id="pill-theme-dark" title="Tungi qorong'i rejim">
+              <span>🌙</span>
+              <span id="label-theme-dark">Kecha</span>
+            </button>
+          </div>
           <button type="button" class="header-btn" id="btn-search-top" aria-label="Qidiruv">
             <span>🔍</span>
-            <span>Qidiruv</span>
           </button>
         </div>
       </div>

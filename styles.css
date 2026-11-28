@@ -130,7 +130,7 @@
   margin: 0;
   padding: 0;
   -webkit-tap-highlight-color: transparent;
-  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.2s ease, box-shadow 0.25s ease;
+  /* clean transitions */
 }
 
 body {
@@ -1455,4 +1455,209 @@ body {
 }
 .hero-icon-circle {
   display: none;
+}
+
+/* ==========================================================================
+   2-SEGMENT THEME PILL SWITCHER
+   ========================================================================== */
+.theme-switch-pill {
+  display: flex;
+  align-items: center;
+  background: var(--card-border);
+  border: 1px solid var(--card-border-gold);
+  border-radius: 24px;
+  padding: 3px;
+  gap: 3px;
+}
+
+.theme-pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.theme-pill-btn:hover {
+  color: var(--text-main);
+}
+
+.theme-pill-btn.active {
+  background: var(--gold-gradient);
+  color: #07090e;
+  box-shadow: 0 2px 10px rgba(212, 175, 55, 0.35);
+}
+
+/* ==========================================================================
+   EXPLICIT LIGHT THEME OVERRIDES (BODY.THEME-LIGHT)
+   ========================================================================== */
+body.theme-light {
+  background-color: #f8fafc !important;
+  background-image: 
+    radial-gradient(circle at 12% 10%, rgba(212, 175, 55, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 88% 90%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, #fdfbf7 0%, #f4efe6 100%) !important;
+  color: #0f172a !important;
+}
+
+body.theme-light .top-header,
+body.theme-light .menu-card,
+body.theme-light .quiz-card,
+body.theme-light .standard-item-card,
+body.theme-light .vocab-card,
+body.theme-light .mock-card,
+body.theme-light .profile-card,
+body.theme-light .tab-selector {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(25px) !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  box-shadow: 0 10px 30px rgba(180, 150, 90, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.theme-light .menu-card:hover,
+body.theme-light .standard-item-card:hover,
+body.theme-light .vocab-card:hover,
+body.theme-light .mock-card:hover {
+  background: #ffffff !important;
+  border-color: rgba(212, 175, 55, 0.6) !important;
+  box-shadow: 0 18px 40px rgba(180, 150, 90, 0.22), 0 0 15px rgba(212, 175, 55, 0.15) !important;
+}
+
+body.theme-light .hero-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fdf8ee 100%) !important;
+  border-color: rgba(212, 175, 55, 0.45) !important;
+  box-shadow: 0 20px 45px rgba(180, 150, 90, 0.18), inset 0 1px 0 #ffffff !important;
+}
+
+body.theme-light .hero-card::after {
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.2) 0%, transparent 70%) !important;
+}
+
+body.theme-light h1,
+body.theme-light h2,
+body.theme-light h3,
+body.theme-light .card-title,
+body.theme-light .hero-title,
+body.theme-light .quiz-question-text,
+body.theme-light .vocab-term,
+body.theme-light .mock-number,
+body.theme-light .user-name {
+  color: #0f172a !important;
+}
+
+body.theme-light .card-desc,
+body.theme-light .hero-desc,
+body.theme-light .app-title-section p,
+body.theme-light .progress-text,
+body.theme-light .vocab-trans {
+  color: #334155 !important;
+}
+
+body.theme-light .option-btn {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #1e293b !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05) !important;
+}
+
+body.theme-light .option-btn:hover:not(.locked) {
+  background: #f8fafc !important;
+  border-color: #d4af37 !important;
+  color: #0f172a !important;
+}
+
+body.theme-light .option-letter {
+  background: rgba(212, 175, 55, 0.12) !important;
+  color: #855905 !important;
+  border: 1px solid rgba(212, 175, 55, 0.35) !important;
+}
+
+body.theme-light .dalil-card {
+  background: linear-gradient(135deg, #fefaf0 0%, #fbf3dc 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.5) !important;
+  color: #1e293b !important;
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15) !important;
+}
+
+body.theme-light .dalil-body {
+  color: #1e293b !important;
+}
+
+body.theme-light .dalil-title {
+  color: #855905 !important;
+}
+
+body.theme-light .bottom-nav {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border: 1px solid rgba(203, 213, 225, 0.8) !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12), 0 0 20px rgba(212, 175, 55, 0.1) !important;
+}
+
+body.theme-light .bottom-tab,
+body.theme-light .nav-item {
+  color: #64748b !important;
+}
+
+body.theme-light .bottom-tab.active,
+body.theme-light .nav-item.active {
+  color: #855905 !important;
+  background: rgba(212, 175, 55, 0.15) !important;
+}
+
+body.theme-light .search-input-box,
+body.theme-light .ai-input-field,
+body.theme-light .modal-input {
+  background: #ffffff !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+body.theme-light .search-input-box:focus,
+body.theme-light .ai-input-field:focus,
+body.theme-light .modal-input:focus {
+  border-color: #d4af37 !important;
+  box-shadow: 0 0 15px rgba(212, 175, 55, 0.25) !important;
+}
+
+body.theme-light .ai-drawer {
+  background: rgba(255, 255, 255, 0.98) !important;
+  border-color: rgba(212, 175, 55, 0.4) !important;
+  color: #0f172a !important;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.15) !important;
+}
+
+body.theme-light .ai-header {
+  border-bottom-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+body.theme-light .ai-title,
+body.theme-light .ai-header-title {
+  color: #855905 !important;
+}
+
+body.theme-light .ai-msg.bot {
+  background: #f1f5f9 !important;
+  color: #0f172a !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+body.theme-light .modal-content,
+body.theme-light .modal-card {
+  background: #ffffff !important;
+  border-color: rgba(212, 175, 55, 0.5) !important;
+  color: #0f172a !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25) !important;
+}
+
+body.theme-light .modal-title,
+body.theme-light .modal-card h3 {
+  color: #855905 !important;
 }

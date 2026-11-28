@@ -93,18 +93,17 @@ document.addEventListener("DOMContentLoaded", () => {
     currentTheme = theme;
     localStorage.setItem("aaoifi_theme", theme);
     document.documentElement.setAttribute("data-theme", theme);
+    document.body.className = "theme-" + theme;
 
-    const icon = document.getElementById("theme-toggle-icon");
-    const text = document.getElementById("theme-toggle-text");
-    if (icon && text) {
-      if (theme === "dark") {
-        icon.textContent = "☀️";
-        text.textContent = currentLang === "ru" ? "День" : "Kunduz";
-      } else {
-        icon.textContent = "🌙";
-        text.textContent = currentLang === "ru" ? "Ночь" : "Kecha";
-      }
-    }
+    const pillLight = document.getElementById("pill-theme-light");
+    const pillDark = document.getElementById("pill-theme-dark");
+    if (pillLight) pillLight.classList.toggle("active", theme === "light");
+    if (pillDark) pillDark.classList.toggle("active", theme === "dark");
+
+    const labelLight = document.getElementById("label-theme-light");
+    const labelDark = document.getElementById("label-theme-dark");
+    if (labelLight) labelLight.textContent = currentLang === "ru" ? "День" : "Kunduz";
+    if (labelDark) labelDark.textContent = currentLang === "ru" ? "Ночь" : "Kecha";
 
     const btnDark = document.getElementById("theme-btn-dark");
     const btnLight = document.getElementById("theme-btn-light");
@@ -1045,10 +1044,9 @@ ${bookContext}`;
     searchInput.focus();
   });
 
-  // Theme Toggle Event Listeners
-  document.getElementById("btn-theme-toggle")?.addEventListener("click", () => {
-    setTheme(currentTheme === "dark" ? "light" : "dark");
-  });
+  // Theme Toggle Event Listeners (Dual Pill)
+  document.getElementById("pill-theme-light")?.addEventListener("click", () => setTheme("light"));
+  document.getElementById("pill-theme-dark")?.addEventListener("click", () => setTheme("dark"));
   document.getElementById("theme-btn-dark")?.addEventListener("click", () => setTheme("dark"));
   document.getElementById("theme-btn-light")?.addEventListener("click", () => setTheme("light"));
 
