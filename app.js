@@ -87,6 +87,30 @@ document.addEventListener("DOMContentLoaded", () => {
   let vocabPairs = activeData.vocab_pairs || fullData.ru?.vocab_pairs || [];
   let glossaryQuestions = activeData.glossary_questions || fullData.ru?.glossary_questions || [];
   let currentGlossaryLang = localStorage.getItem("aaoifi_glossary_lang") || "ru";
+  let currentTheme = localStorage.getItem("aaoifi_theme") || "dark";
+
+  function setTheme(theme) {
+    currentTheme = theme;
+    localStorage.setItem("aaoifi_theme", theme);
+    document.documentElement.setAttribute("data-theme", theme);
+
+    const icon = document.getElementById("theme-toggle-icon");
+    const text = document.getElementById("theme-toggle-text");
+    if (icon && text) {
+      if (theme === "dark") {
+        icon.textContent = "☀️";
+        text.textContent = currentLang === "ru" ? "День" : "Kunduz";
+      } else {
+        icon.textContent = "🌙";
+        text.textContent = currentLang === "ru" ? "Ночь" : "Kecha";
+      }
+    }
+
+    const btnDark = document.getElementById("theme-btn-dark");
+    const btnLight = document.getElementById("theme-btn-light");
+    if (btnDark) btnDark.classList.toggle("active", theme === "dark");
+    if (btnLight) btnLight.classList.toggle("active", theme === "light");
+  }
 
   // Standart o'rnatilgan umumiy API kalit (Barcha qurilmalar uchun avtomatik faol)
   const BUILTIN_API_KEY = atob("c2stb3ItdjEtOTEwOTc2NmU5ZjdmZWY2Nzk5OWYyN2VhNzZmOTE4ODM5M2UwYzk4ODk0ZTYyNzI3OGI0MTZlZjYxYmMwOWMzYg==");
@@ -281,6 +305,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (subtabVocab) subtabVocab.textContent = currentLang === 'ru' ? "📖 Термины (123)" : "📖 Atamalar (123 ta)";
     if (subtabGlossQuiz) subtabGlossQuiz.textContent = currentLang === 'ru' ? "📝 Тесты по словарю (221)" : "📝 Lug'at Testlari (221 ta)";
     if (vocabSearch) vocabSearch.placeholder = currentLang === 'ru' ? "Поиск термина (например: мудараба, айн, риба)..." : "Atamani qidiring (masalan: Mudaraba, Ayn, Ribā...)";
+
+    setTheme(currentTheme);
   }
 
   // ==========================================
@@ -1019,7 +1045,15 @@ ${bookContext}`;
     searchInput.focus();
   });
 
+  // Theme Toggle Event Listeners
+  document.getElementById("btn-theme-toggle")?.addEventListener("click", () => {
+    setTheme(currentTheme === "dark" ? "light" : "dark");
+  });
+  document.getElementById("theme-btn-dark")?.addEventListener("click", () => setTheme("dark"));
+  document.getElementById("theme-btn-light")?.addEventListener("click", () => setTheme("light"));
+
   // Init
+  setTheme(currentTheme);
   switchLanguage(currentLang);
   setGlossaryLanguage(currentGlossaryLang);
   renderMocks();
