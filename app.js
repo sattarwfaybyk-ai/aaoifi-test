@@ -8,23 +8,21 @@ document.addEventListener("DOMContentLoaded", () => {
   const i18n = {
     ru: {
       examChip: "До экзамена CPSS осталось 11 дней",
-      appTitle: "AAOIFI Test",
-      appSubtitle: "Неофициальная подготовка · 1–61 стандарты",
+      appTitle: "AAOIFI SHARIAH PORTAL",
+      appSubtitle: "Международный сертификационный портал стандартов AAOIFI",
       heroSub: (cnt) => `Все вопросы · ${cnt}`,
-      heroTitle: "Решать тесты",
-      heroBtn: "Начать",
-      battleTitle: "Дуэль один на один",
-      battleDesc: "Сразитесь с AI в 8 вопросах",
-      mockTitle: "Пробный экзамен",
-      mockDesc: "180 минут · 10 тестов · по 100 вопросов",
-      errorBankTitle: "Банк ошибок",
-      errorBankDesc: "вопросов на повторение",
-      standardsTitle: "Стандарты",
-      standardsDesc: "Сортировка по стандартам 1–61",
-      glossaryTitle: "Словарь терминов",
-      glossaryDesc: "123 термина и 221 вопрос",
-      examDatesTitle: "Даты экзаменов",
-      examDatesDesc: "Ближайшие даты сессий",
+      heroTitle: "Тестирование стандартов Шариата",
+      heroBtn: "Начать тестирование ➔",
+      mockTitle: "Центр пробных экзаменов",
+      mockDesc: "180 минут · 10 симуляций CPSS · по 100 вопросов",
+      errorBankTitle: "Банк ошибок и анализ",
+      errorBankDesc: "вопросов для повторения",
+      standardsTitle: "Архив стандартов (1–61)",
+      standardsDesc: "Полная структурированная база стандартов",
+      glossaryTitle: "Терминология и словарь",
+      glossaryDesc: "123 термина и 221 тест (RU / EN)",
+      examDatesTitle: "Официальный график экзаменов",
+      examDatesDesc: "Ближайшие даты сессий и дедлайны",
       tabHome: "Главная",
       tabQuiz: "Тесты",
       tabStandards: "Стандарты",
@@ -42,23 +40,21 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     uz: {
       examChip: "CPSS imtihonigacha 11 kun",
-      appTitle: "AAOIFI Test",
-      appSubtitle: "Norasmiy tayyorlov · 1–61 standart",
+      appTitle: "AAOIFI SHARIAH PORTAL",
+      appSubtitle: "Xalqaro Islom Moliyasi va Sertifikatsiyalash Markazi",
       heroSub: (cnt) => `Barcha savollar · ${cnt} ta`,
-      heroTitle: "Test yechish",
-      heroBtn: "Boshlash",
-      battleTitle: "Birga-bir jang",
-      battleDesc: "AI raqib bilan 8 savolda bellashing",
-      mockTitle: "Mock imtihon",
+      heroTitle: "Shariat Standartlari Testi",
+      heroBtn: "Testni Boshlash ➔",
+      mockTitle: "Mock Imtihonlar Markazi",
       mockDesc: "180 daqiqa · 10 ta mock · 100 savoldan",
-      errorBankTitle: "Xatolar banki",
+      errorBankTitle: "Xatolar Banki & Tahlil",
       errorBankDesc: "ta xato takrorlash",
-      standardsTitle: "Standartlar",
-      standardsDesc: "1–61 standartlar bo'yicha saralangan",
-      glossaryTitle: "Lug'atlar",
-      glossaryDesc: "123 ta atama & 221 ta savol",
-      examDatesTitle: "Imtihon kunlari",
-      examDatesDesc: "Yaqin imtihon sanalari",
+      standardsTitle: "Standartlar Arxivasi",
+      standardsDesc: "1–61 standartlar bo'yicha to'liq baza",
+      glossaryTitle: "Terminologiya & Lug'at",
+      glossaryDesc: "123 ta atama & 221 ta ikki tilli test",
+      examDatesTitle: "Imtihon Sanalari",
+      examDatesDesc: "Yaqin rasmiy imtihon sanalari",
       tabHome: "Bosh sahifa",
       tabQuiz: "Test",
       tabStandards: "Standartlar",
@@ -250,9 +246,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelector(".app-title-section p").textContent = t.appSubtitle;
     document.querySelector(".hero-title").textContent = t.heroTitle;
     document.getElementById("btn-start-hero").textContent = t.heroBtn;
-
-    document.querySelector("#card-battle .card-title").textContent = t.battleTitle;
-    document.querySelector("#card-battle .card-desc").textContent = t.battleDesc;
 
     document.querySelector("#card-mock-exam .card-title").textContent = t.mockTitle;
     document.querySelector("#card-mock-exam .card-desc").innerHTML = `<strong>180 ${currentLang === 'ru' ? 'минут' : 'daqiqa'}</strong> · 10 ${currentLang === 'ru' ? 'тестов' : 'mock'} · 100 ${currentLang === 'ru' ? 'вопросов' : 'savol'}`;
@@ -1011,12 +1004,6 @@ ${bookContext}`;
     } else {
       alert(currentLang === 'ru' ? "В банке ошибок пока нет вопросов! Ошибки будут накапливаться здесь." : "Xatolar banki bo'sh!");
     }
-  });
-
-  document.getElementById("card-battle").addEventListener("click", () => {
-    const battleSubset = [...allQuestions].sort(() => 0.5 - Math.random()).slice(0, 8);
-    startQuiz(null, battleSubset);
-    alert(currentLang === 'ru' ? "⚔️ Режим дуэли: 8 случайных вопросов запущены!" : "⚔️ 8 ta savolli jang boshlandi!");
   });
 
   document.getElementById("card-exam-dates").addEventListener("click", () => {

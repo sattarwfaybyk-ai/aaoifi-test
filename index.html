@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>AAOIFI Test — To'liq Oflayn Klon + AI Ustoz</title>
+  <title>AL-MEEZAN ELITE · AAOIFI Certification Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -13,97 +16,103 @@
     <div id="view-home">
       <!-- Top Header -->
       <div class="top-header">
-        <div class="chip-badge">
-          <span>📅</span>
-          <span id="home-exam-date">CPSS imtihonigacha 11 kun</span>
-        </div>
-        <button type="button" class="round-icon-btn" id="btn-search-top" aria-label="Qidiruv">
-          🔍
-        </button>
-      </div>
-
-      <!-- Title -->
-      <div class="app-title-section">
-        <h1>AAOIFI Test</h1>
-        <p>Norasmiy tayyorlov · 1–61 standart</p>
-      </div>
-
-      <!-- Hero Card -->
-      <div class="hero-card">
-        <div class="hero-icon-circle">
-          ▶
-        </div>
-        <div class="hero-sub" id="hero-total-questions">Barcha savollar · 790 ta</div>
-        <div class="hero-title">Test yechish</div>
-
-        <div class="hero-progress-bar-container">
-          <div class="progress-track">
-            <div class="progress-fill" id="hero-progress-fill"></div>
+        <div class="user-status">
+          <div class="avatar-badge">✦</div>
+          <div class="user-meta">
+            <span class="user-name">AL-MEEZAN ELITE</span>
+            <span class="user-role" id="home-exam-date">CPSS imtihonigacha 11 kun</span>
           </div>
-          <div class="progress-text" id="hero-progress-text">0 / 790</div>
+        </div>
+        <div class="header-right">
+          <button type="button" class="header-btn" id="btn-search-top" aria-label="Qidiruv">
+            <span>🔍</span>
+            <span>Qidiruv</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Brand Title -->
+      <div class="app-title-section">
+        <div class="brand-crest">⚖️</div>
+        <h1>AAOIFI SHARIAH PORTAL</h1>
+        <p>Xalqaro Islom Moliyasi va Sertifikatsiyalash Markazi</p>
+      </div>
+
+      <!-- Executive Hero Dashboard -->
+      <div class="hero-card">
+        <div class="hero-badge-row">
+          <span class="hero-badge">Rasmiy Simulyator</span>
+          <span class="hero-total-badge" id="hero-total-questions">Barcha savollar · 4,841 ta</span>
+        </div>
+        <h2 class="hero-title">Shariat Standartlari Testi</h2>
+        <p class="hero-desc">1–61 standartlar bo'yicha to'liq tayyorgarlik va rasmiy shariat dalillari tahlili.</p>
+
+        <div class="hero-progress-container">
+          <div class="hero-progress-info">
+            <span>Umumiy o'zlashtirish</span>
+            <span id="hero-progress-text">0 / 790</span>
+          </div>
+          <div class="hero-progress-bar">
+            <div class="hero-progress-fill" id="hero-progress-fill"></div>
+          </div>
         </div>
 
         <button type="button" class="btn-primary-gold" id="btn-start-hero">
-          Boshlash
+          <span>Testni Boshlash</span>
+          <span>➔</span>
         </button>
       </div>
 
-      <!-- Grid Menu -->
+      <!-- Grid Menu (Battle card completely removed!) -->
       <div class="menu-grid">
-        <!-- Birga-bir jang -->
-        <div class="menu-card" id="card-battle">
+        <!-- Mock imtihon (Featured Hub) -->
+        <div class="menu-card featured-card" id="card-mock-exam">
           <div class="card-top">
-            <span class="card-icon">⚔️</span>
-            <span>›</span>
+            <div class="card-icon">⏱️</div>
+            <span class="card-arrow">➔</span>
           </div>
-          <div class="card-title">Birga-bir jang</div>
-          <div class="card-desc">AI raqib bilan 8 savolda bellashing</div>
-        </div>
-
-        <!-- Mock imtihon -->
-        <div class="menu-card" id="card-mock-exam">
-          <div class="card-top">
-            <span class="card-icon">⏱️</span>
-          </div>
-          <div class="card-title">Mock imtihon</div>
-          <div class="card-desc"><strong>180 daqiqa</strong> · 10 ta mock · 100 savoldan</div>
-        </div>
-
-        <!-- Xatolar banki -->
-        <div class="menu-card" id="card-error-bank">
-          <div class="card-top">
-            <span class="card-icon">🔄</span>
-            <span class="badge-counter" id="home-error-badge">15</span>
-          </div>
-          <div class="card-title">Xatolar banki</div>
-          <div class="card-desc"><span id="home-error-desc">15 ta xato</span> takrorlash</div>
+          <div class="card-title">Mock Imtihonlar Markazi</div>
+          <div class="card-desc"><strong>180 daqiqa</strong> · 10 ta to'liq CPSS simulyatsiya · 100 savoldan</div>
         </div>
 
         <!-- Standartlar -->
         <div class="menu-card" id="card-standards">
           <div class="card-top">
-            <span class="card-icon">▦</span>
+            <div class="card-icon">▦</div>
+            <span class="card-arrow">➔</span>
           </div>
-          <div class="card-title">Standartlar</div>
-          <div class="card-desc">1–61 standartlar bo'yicha saralangan</div>
+          <div class="card-title">Standartlar Arxivasi</div>
+          <div class="card-desc">1–61 standartlar bo'yicha to'liq tizimlashtirilgan baza</div>
         </div>
 
         <!-- Lug'atlar -->
         <div class="menu-card" id="card-glossary">
           <div class="card-top">
-            <span class="card-icon">📖</span>
+            <div class="card-icon">📖</div>
+            <span class="card-arrow">➔</span>
           </div>
-          <div class="card-title">Lug'atlar</div>
-          <div class="card-desc">123 ta atama & 221 ta lug'at testi</div>
+          <div class="card-title">Terminologiya & Lug'at</div>
+          <div class="card-desc">123 ta atama & 221 ta ikki tilli (RU/EN) testlar</div>
+        </div>
+
+        <!-- Xatolar banki -->
+        <div class="menu-card" id="card-error-bank">
+          <div class="card-top">
+            <div class="card-icon">🔄</div>
+            <span class="badge-counter" id="home-error-badge">15</span>
+          </div>
+          <div class="card-title">Xatolar Banki & Tahlil</div>
+          <div class="card-desc"><span id="home-error-desc">15 ta xato</span> ustida ishlash va qayta ko'rish</div>
         </div>
 
         <!-- Imtihon kunlari -->
         <div class="menu-card" id="card-exam-dates">
           <div class="card-top">
-            <span class="card-icon">🗓️</span>
+            <div class="card-icon">🗓️</div>
+            <span class="card-arrow">➔</span>
           </div>
-          <div class="card-title">Imtihon kunlari</div>
-          <div class="card-desc">7-dekabr, 8-dekabr sanalari</div>
+          <div class="card-title">Imtihon Sanalari</div>
+          <div class="card-desc">7–8 dekabr va navbatdagi rasmiy sessiyalar jadvali</div>
         </div>
       </div>
     </div>
