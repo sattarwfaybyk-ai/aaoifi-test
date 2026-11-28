@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AAOIFI Test — To'liq Oflayn Klon + AI Ustoz</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ==================== VIEW 1: HOME (Bosh sahifa) ==================== -->
+    <div id="view-home">
+      <!-- Top Header -->
+      <div class="top-header">
+        <div class="chip-badge">
+          <span>📅</span>
+          <span id="home-exam-date">CPSS imtihonigacha 11 kun</span>
+        </div>
+        <button type="button" class="round-icon-btn" id="btn-search-top" aria-label="Qidiruv">
+          🔍
+        </button>
+      </div>
+
+      <!-- Title -->
+      <div class="app-title-section">
+        <h1>AAOIFI Test</h1>
+        <p>Norasmiy tayyorlov · 1–61 standart</p>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="hero-card">
+        <div class="hero-icon-circle">
+          ▶
+        </div>
+        <div class="hero-sub" id="hero-total-questions">Barcha savollar · 790 ta</div>
+        <div class="hero-title">Test yechish</div>
+
+        <div class="hero-progress-bar-container">
+          <div class="progress-track">
+            <div class="progress-fill" id="hero-progress-fill"></div>
+          </div>
+          <div class="progress-text" id="hero-progress-text">0 / 790</div>
+        </div>
+
+        <button type="button" class="btn-primary-gold" id="btn-start-hero">
+          Boshlash
+        </button>
+      </div>
+
+      <!-- Grid Menu -->
+      <div class="menu-grid">
+        <!-- Birga-bir jang -->
+        <div class="menu-card" id="card-battle">
+          <div class="card-top">
+            <span class="card-icon">⚔️</span>
+            <span>›</span>
+          </div>
+          <div class="card-title">Birga-bir jang</div>
+          <div class="card-desc">AI raqib bilan 8 savolda bellashing</div>
+        </div>
+
+        <!-- Mock imtihon -->
+        <div class="menu-card" id="card-mock-exam">
+          <div class="card-top">
+            <span class="card-icon">⏱️</span>
+          </div>
+          <div class="card-title">Mock imtihon</div>
+          <div class="card-desc"><strong>180 daqiqa</strong> · 10 ta mock · 100 savoldan</div>
+        </div>
+
+        <!-- Xatolar banki -->
+        <div class="menu-card" id="card-error-bank">
+          <div class="card-top">
+            <span class="card-icon">🔄</span>
+            <span class="badge-counter" id="home-error-badge">15</span>
+          </div>
+          <div class="card-title">Xatolar banki</div>
+          <div class="card-desc"><span id="home-error-desc">15 ta xato</span> takrorlash</div>
+        </div>
+
+        <!-- Standartlar -->
+        <div class="menu-card" id="card-standards">
+          <div class="card-top">
+            <span class="card-icon">▦</span>
+          </div>
+          <div class="card-title">Standartlar</div>
+          <div class="card-desc">1–61 standartlar bo'yicha saralangan</div>
+        </div>
+
+        <!-- Lug'atlar -->
+        <div class="menu-card" id="card-glossary">
+          <div class="card-top">
+            <span class="card-icon">📖</span>
+          </div>
+          <div class="card-title">Lug'atlar</div>
+          <div class="card-desc">123 ta atama & 221 ta lug'at testi</div>
+        </div>
+
+        <!-- Imtihon kunlari -->
+        <div class="menu-card" id="card-exam-dates">
+          <div class="card-top">
+            <span class="card-icon">🗓️</span>
+          </div>
+          <div class="card-title">Imtihon kunlari</div>
+          <div class="card-desc">7-dekabr, 8-dekabr sanalari</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 2: QUIZ (Test yechish) ==================== -->
+    <div id="view-quiz" class="quiz-container">
+      <div class="quiz-header">
+        <span class="chip-badge" id="quiz-counter">1 / 790</span>
+        <div id="quiz-glossary-toggle-wrap" style="display: none; gap: 4px; align-items: center; background: var(--card-bg); padding: 3px 6px; border-radius: 20px; border: 1px solid var(--card-border);">
+          <button type="button" class="sub-tab-btn active" id="quiz-gloss-ru" style="padding: 3px 8px; font-size: 11px; border-radius: 12px;">🇷🇺 RU</button>
+          <button type="button" class="sub-tab-btn" id="quiz-gloss-en" style="padding: 3px 8px; font-size: 11px; border-radius: 12px;">🇬🇧 EN</button>
+        </div>
+        <select id="jump-select" class="nav-action-btn" style="width: auto; padding: 6px 12px;"></select>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-standard-badge" id="quiz-standard-badge">Standart 31</div>
+        <div class="quiz-question-text" id="quiz-question-text">
+          Savol yuklanmoqda...
+        </div>
+
+        <div class="options-list" id="quiz-options-list">
+          <!-- Variantlar dinamik qo'shiladi -->
+        </div>
+
+        <!-- DARHOL CHIQUVCHI DALIL VA SHARIAT ASOSI -->
+        <div class="dalil-card" id="quiz-dalil-card">
+          <div class="dalil-header">
+            <div class="dalil-title">
+              <span>📖</span>
+              <span>Shariat Asosi va Izoh (Dalil)</span>
+            </div>
+            <span class="dalil-clause-badge" id="dalil-clause-badge">Band: Shariat Mezoni</span>
+          </div>
+          <div class="dalil-body" id="dalil-text">
+            Izoh matni bu yerda ko'rinadi...
+          </div>
+        </div>
+
+        <div class="quiz-nav-btns">
+          <button type="button" class="nav-action-btn" id="btn-prev">⬅️ Oldingisi</button>
+          <button type="button" class="nav-action-btn" id="btn-ask-ai" style="background: rgba(16, 185, 129, 0.2); border-color: var(--accent-emerald); color: var(--accent-emerald);">💡 AI'dan so'rash</button>
+          <button type="button" class="nav-action-btn primary" id="btn-next">Keyingisi ➡️</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 3: STANDARDS (Standartlar 1-61) ==================== -->
+    <div id="view-standards" class="standards-container">
+      <div class="app-title-section">
+        <h1>Standartlar (1–61)</h1>
+        <p>Muayyan standartni tanlab, aynan o'sha mavzuda test mashq qiling</p>
+      </div>
+      <div class="standards-list" id="standards-list">
+        <!-- Standartlar dinamik qo'shiladi -->
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 4: GLOSSARY (Lug'atlar) ==================== -->
+    <div id="view-glossary" class="glossary-container">
+      <div class="app-title-section">
+        <h1 id="glossary-view-title">Lug'atlar & Atamalar</h1>
+        <p id="glossary-view-subtitle">Islom moliyasi va AAOIFI terminlari bazasi</p>
+      </div>
+
+      <!-- Lug'at Tili Tanlovi (Rus / Ingliz) -->
+      <div class="tab-selector" style="max-width: 320px; margin: 0 auto 16px auto;">
+        <button type="button" class="sub-tab-btn active" id="gloss-lang-ru">🇷🇺 Русский</button>
+        <button type="button" class="sub-tab-btn" id="gloss-lang-en">🇬🇧 English</button>
+      </div>
+
+      <div class="tab-selector">
+        <button type="button" class="sub-tab-btn active" id="subtab-vocab">📖 Atamalar (123 ta)</button>
+        <button type="button" class="sub-tab-btn" id="subtab-gloss-quiz">📝 Lug'at Testlari (221 ta)</button>
+      </div>
+
+      <div id="vocab-view-content">
+        <input type="text" id="vocab-search" class="search-input-box" placeholder="Atamani qidiring (masalan: Mudaraba, Ayn, Ribā...)">
+        <div class="vocab-grid" id="vocab-list">
+          <!-- Lug'at so'zlari -->
+        </div>
+      </div>
+
+      <div id="gloss-quiz-content" style="display: none;">
+        <div id="gloss-quiz-container">
+          <!-- Lug'at testi bu yerda ko'rsatiladi -->
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 5: MOCK EXAMS ==================== -->
+    <div id="view-exam" class="exam-container">
+      <div class="app-title-section">
+        <h1>Mock Imtihonlar</h1>
+        <p>Haqiqiy CPSS imtihon simulyatsiyasi: 100 ta savol · 180 daqiqa</p>
+      </div>
+      <div id="mock-list">
+        <!-- 10 ta mock kartalari -->
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 6: PROFIL VA SOZLAMALAR ==================== -->
+    <div id="view-profile" class="profile-container">
+      <div class="app-title-section">
+        <h1>Profil & Sozlamalar</h1>
+        <p>Foydalanuvchi ma'lumotlari va ilova sozlamalari</p>
+      </div>
+
+      <div class="profile-card">
+        <div class="profile-avatar">👤</div>
+        <div class="profile-info">
+          <h2 id="prof-name">Foydalanuvchi</h2>
+          <p id="prof-phone">+998 99 855 91 23</p>
+          <span class="sub-badge" id="prof-sub">Obuna: 2026-12-04 gacha faol</span>
+        </div>
+      </div>
+
+      <!-- Tillar Sozlamasi -->
+      <div class="menu-card" style="margin-bottom: 20px;">
+        <div class="card-title">🌐 Ilova tili (Language)</div>
+        <div class="card-desc">Interfeys va testlar uchun tilni tanlang:</div>
+        <div class="lang-selector-group">
+          <button type="button" class="lang-btn active" data-lang="uz">🇺🇿 O'zbekcha</button>
+          <button type="button" class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
+          <button type="button" class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
+          <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
+        </div>
+      </div>
+
+      <!-- AI Kitoblar va Manbalar -->
+      <div class="menu-card" style="margin-bottom: 20px;" id="btn-open-books-info">
+        <div class="card-top">
+          <span class="card-icon">📚</span>
+          <span style="color: var(--accent-emerald); font-weight: bold;">Papka ochish ›</span>
+        </div>
+        <div class="card-title">AI Shariat Kitoblari & Manbalar</div>
+        <div class="card-desc">
+          AI javob berishi uchun kitoblaringizni (PDF, TXT) <strong>manbalar_va_kitoblar/</strong> papkasiga joylashingiz mumkin.
+        </div>
+      </div>
+
+      <!-- API Sozlamasi -->
+      <div class="menu-card" style="margin-bottom: 20px;" id="btn-open-api-settings">
+        <div class="card-top">
+          <span class="card-icon">🔑</span>
+          <span style="color: var(--accent-gold); font-weight: bold;">Sozlash ›</span>
+        </div>
+        <div class="card-title">OpenRouter API Kalit</div>
+        <div class="card-desc" id="prof-api-status">Kalit kiritilmagan (Kiritish uchun bosing)</div>
+      </div>
+
+      <!-- Qayta boshlash -->
+      <div class="menu-card" id="btn-reset-progress">
+        <div class="card-title" style="color: #ef4444;">🔄 Test natijalarini tozalash</div>
+        <div class="card-desc">Lokal xotiradagi barcha javoblarni tozalab, testlarni boshidan boshlash</div>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 7: SEARCH (Qidiruv) ==================== -->
+    <div id="view-search" class="search-container">
+      <div class="app-title-section">
+        <h1>Savollar Qidiruvi</h1>
+        <p>790 ta savol va dalillar ichidan istalgan mavzuni toping</p>
+      </div>
+      <input type="text" id="search-input" class="search-input-box" placeholder="Masalan: g'arar, ijara, mudoraba, murobaha...">
+      <div id="search-results"></div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+      <div class="bottom-tab active" id="tab-home">
+        <span>🏠</span>
+        <span>Bosh sahifa</span>
+      </div>
+      <div class="bottom-tab" id="tab-quiz">
+        <span>📝</span>
+        <span>Test</span>
+      </div>
+      <div class="bottom-tab" id="tab-standards">
+        <span>📚</span>
+        <span>Standartlar</span>
+      </div>
+      <div class="bottom-tab" id="tab-glossary">
+        <span>📖</span>
+        <span>Lug'atlar</span>
+      </div>
+      <div class="bottom-tab" id="tab-exam">
+        <span>⏱️</span>
+        <span>Mock</span>
+      </div>
+      <div class="bottom-tab" id="tab-profile">
+        <span>👤</span>
+        <span>Profil</span>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- FLOATING AI BUTTON -->
+  <button type="button" class="ai-fab-btn" id="ai-fab">
+    <div class="ai-pulse-dot"></div>
+    <span>🤖 AAOIFI AI Ustoz</span>
+  </button>
+
+  <!-- AI CHAT DRAWER -->
+  <div class="ai-drawer" id="ai-drawer">
+    <div class="ai-header">
+      <div class="ai-header-title">
+        <span>🤖</span>
+        <span>AAOIFI Shariat Ustozi</span>
+      </div>
+      <div class="ai-header-actions">
+        <button type="button" class="ai-btn-icon" id="ai-settings-btn" title="API Sozlamalari">⚙️</button>
+        <button type="button" class="ai-btn-icon" id="ai-close-btn" title="Yopish">✕</button>
+      </div>
+    </div>
+
+    <!-- Context Banner -->
+    <div class="ai-context-banner" id="ai-context-banner">
+      <span>📌</span>
+      <span id="ai-context-text">Umumiy AAOIFI manbalari bo'yicha</span>
+    </div>
+
+    <!-- Messages Container -->
+    <div class="ai-messages-container" id="ai-messages">
+      <div class="ai-msg bot">
+        Assalomu alaykum! Men AAOIFI Shariat standartlari va Islom moliyasi bo‘yicha shaxsiy AI maslahatchisiman. <br><br>
+        Ushbu ilovadagi <strong>790 ta savolning rasmiy dalillari</strong>, <strong>1–61 standartlar</strong> va <strong>kutubxonangizdagi kitoblar</strong> asosida har qanday savolingizga javob beraman!
+      </div>
+    </div>
+
+    <!-- Quick Prompts -->
+    <div class="ai-quick-prompts">
+      <button type="button" class="ai-prompt-chip" id="chip-explain-q">💡 Ushbu savol dalilini tushuntir</button>
+      <button type="button" class="ai-prompt-chip" id="chip-explain-std">📖 Standart qoidasi</button>
+      <button type="button" class="ai-prompt-chip" id="chip-explain-diff">⚖️ G'arar va Ribo farqi</button>
+    </div>
+
+    <!-- Input -->
+    <div class="ai-input-container">
+      <input type="text" id="ai-input" class="ai-input-field" placeholder="Savol yoki atamani yozing...">
+      <button type="button" id="ai-send" class="ai-send-btn">➤</button>
+    </div>
+  </div>
+
+  <!-- API KEY SETTINGS MODAL -->
+  <div class="modal-overlay" id="settings-modal">
+    <div class="modal-card">
+      <h3>🔑 OpenRouter API Sozlamasi</h3>
+      <p>
+        AI yordamchi to'liq ishlashi uchun OpenRouter API kalitingizni kiriting. Kalit faqat sizning kompyuteringizda lokal saqlanadi.
+      </p>
+
+      <label style="font-size: 12px; font-weight: bold; color: var(--accent-emerald); display: block; margin-bottom: 6px;">OpenRouter API Kalit:</label>
+      <input type="password" id="modal-api-key" class="modal-input" placeholder="sk-or-v1-...">
+
+      <label style="font-size: 12px; font-weight: bold; color: var(--accent-emerald); display: block; margin-bottom: 6px;">AI Model:</label>
+      <input type="text" id="modal-model-name" class="modal-input" value="openrouter/free" placeholder="openrouter/free">
+
+      <div class="modal-actions">
+        <button type="button" class="nav-action-btn" id="modal-cancel-btn" style="flex: unset; padding: 10px 18px;">Bekor qilish</button>
+        <button type="button" class="btn-primary-gold" id="modal-save-btn" style="width: auto; padding: 10px 22px;">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Data and Application Logic -->
+  <script src="data.js"></script>
+  <script src="knowledge_base.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
