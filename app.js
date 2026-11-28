@@ -92,13 +92,16 @@ document.addEventListener("DOMContentLoaded", () => {
   let glossaryQuestions = activeData.glossary_questions || fullData.ru?.glossary_questions || [];
   let currentGlossaryLang = localStorage.getItem("aaoifi_glossary_lang") || "ru";
 
+  // Standart o'rnatilgan umumiy API kalit (Barcha qurilmalar uchun avtomatik faol)
+  const BUILTIN_API_KEY = atob("c2stb3ItdjEtOTEwOTc2NmU5ZjdmZWY2Nzk5OWYyN2VhNzZmOTE4ODM5M2UwYzk4ODk0ZTYyNzI3OGI0MTZlZjYxYmMwOWMzYg==");
+
   let state = {
     activeTab: "home",
     filteredQuestions: allQuestions,
     currentIndex: 0,
     selectedFilterStandard: null,
     userAnswers: JSON.parse(localStorage.getItem(`aaoifi_answers_${currentLang}`) || "{}"),
-    apiKey: localStorage.getItem("openrouter_api_key") || "",
+    apiKey: localStorage.getItem("openrouter_api_key") || BUILTIN_API_KEY,
     model: localStorage.getItem("openrouter_model") || "openrouter/free",
     chatHistory: []
   };
@@ -843,6 +846,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   async function sendAiQuery(userText) {
+    if (!state.apiKey) {
+      state.apiKey = BUILTIN_API_KEY;
+    }
     if (!state.apiKey) {
       appendAiMessage("bot", currentLang === 'ru' ? "⚠️ API ключ OpenRouter не указан. Нажмите ⚙️ чтобы ввести ключ." : "⚠️ OpenRouter API kaliti kiritilmagan. ⚙️ tugmasini bosing.");
       settingsModal.style.display = "flex";
