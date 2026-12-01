@@ -219,7 +219,7 @@
         <h1 id="exam-view-title">Mock Imtihonlar</h1>
         <p id="exam-view-subtitle">Haqiqiy CPSS imtihon simulyatsiyasi: 100 ta savol · 180 daqiqa</p>
       </div>
-      <div id="mock-list">
+      <div id="mock-list" class="mock-grid">
         <!-- 10 ta mock kartalari -->
       </div>
     </div>
@@ -240,54 +240,56 @@
         </div>
       </div>
 
-      <!-- Mavzu Sozlamasi (Kunduz / Kecha) -->
-      <div class="menu-card" style="margin-bottom: 20px;">
-        <div class="card-title" id="theme-card-title">🌗 Interfeys ko'rinishi (Mavzu)</div>
-        <div class="card-desc" id="theme-card-desc">Kunduzgi (yorqin) yoki tungi (qorong'i) dizaynni tanlang:</div>
-        <div class="lang-selector-group">
-          <button type="button" class="lang-btn" id="theme-btn-dark">🌙 Tungi rejim (Kecha)</button>
-          <button type="button" class="lang-btn" id="theme-btn-light">☀️ Kunduzgi rejim (Yorqin)</button>
+      <div class="profile-settings-grid">
+        <!-- Mavzu Sozlamasi (Kunduz / Kecha) -->
+        <div class="menu-card">
+          <div class="card-title" id="theme-card-title">🌗 Interfeys ko'rinishi (Mavzu)</div>
+          <div class="card-desc" id="theme-card-desc">Kunduzgi (yorqin) yoki tungi (qorong'i) dizaynni tanlang:</div>
+          <div class="lang-selector-group">
+            <button type="button" class="lang-btn" id="theme-btn-dark">🌙 Tungi rejim (Kecha)</button>
+            <button type="button" class="lang-btn" id="theme-btn-light">☀️ Kunduzgi rejim (Yorqin)</button>
+          </div>
         </div>
-      </div>
 
-      <!-- Tillar Sozlamasi -->
-      <div class="menu-card" style="margin-bottom: 20px;">
-        <div class="card-title" id="lang-card-title">🌐 Ilova tili (Language)</div>
-        <div class="card-desc" id="lang-card-desc">Interfeys va testlar uchun tilni tanlang:</div>
-        <div class="lang-selector-group">
-          <button type="button" class="lang-btn active" data-lang="uz">🇺🇿 O'zbekcha</button>
-          <button type="button" class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
-          <button type="button" class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
-          <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
+        <!-- Tillar Sozlamasi -->
+        <div class="menu-card">
+          <div class="card-title" id="lang-card-title">🌐 Ilova tili (Language)</div>
+          <div class="card-desc" id="lang-card-desc">Interfeys va testlar uchun tilni tanlang:</div>
+          <div class="lang-selector-group">
+            <button type="button" class="lang-btn active" data-lang="uz">🇺🇿 O'zbekcha</button>
+            <button type="button" class="lang-btn" data-lang="ru">🇷🇺 Русский</button>
+            <button type="button" class="lang-btn" data-lang="ar">🇸🇦 العربية</button>
+            <button type="button" class="lang-btn" data-lang="en">🇬🇧 English</button>
+          </div>
         </div>
-      </div>
 
-      <!-- AI Kitoblar va Manbalar -->
-      <div class="menu-card" style="margin-bottom: 20px;" id="btn-open-books-info">
-        <div class="card-top">
-          <span class="card-icon">📚</span>
-          <span id="books-card-action" style="color: var(--accent-emerald); font-weight: bold;">Papka ochish ›</span>
+        <!-- AI Kitoblar va Manbalar -->
+        <div class="menu-card" id="btn-open-books-info">
+          <div class="card-top">
+            <span class="card-icon">📚</span>
+            <span id="books-card-action" style="color: var(--accent-emerald); font-weight: bold;">Papka ochish ›</span>
+          </div>
+          <div class="card-title" id="books-card-title">AI Shariat Kitoblari & Manbalar</div>
+          <div class="card-desc" id="books-card-desc">
+            AI javob berishi uchun kitoblaringizni (PDF, TXT) <strong>manbalar_va_kitoblar/</strong> papkasiga joylashingiz mumkin.
+          </div>
         </div>
-        <div class="card-title" id="books-card-title">AI Shariat Kitoblari & Manbalar</div>
-        <div class="card-desc" id="books-card-desc">
-          AI javob berishi uchun kitoblaringizni (PDF, TXT) <strong>manbalar_va_kitoblar/</strong> papkasiga joylashingiz mumkin.
-        </div>
-      </div>
 
-      <!-- API Sozlamasi -->
-      <div class="menu-card" style="margin-bottom: 20px;" id="btn-open-api-settings">
-        <div class="card-top">
-          <span class="card-icon">🔑</span>
-          <span id="api-card-action" style="color: var(--accent-gold); font-weight: bold;">Sozlash ›</span>
+        <!-- API Sozlamasi -->
+        <div class="menu-card" id="btn-open-api-settings">
+          <div class="card-top">
+            <span class="card-icon">🔑</span>
+            <span id="api-card-action" style="color: var(--accent-gold); font-weight: bold;">Sozlash ›</span>
+          </div>
+          <div class="card-title" id="api-card-title">OpenRouter API Kalit</div>
+          <div class="card-desc" id="prof-api-status">Kalit kiritilmagan (Kiritish uchun bosing)</div>
         </div>
-        <div class="card-title" id="api-card-title">OpenRouter API Kalit</div>
-        <div class="card-desc" id="prof-api-status">Kalit kiritilmagan (Kiritish uchun bosing)</div>
-      </div>
 
-      <!-- Qayta boshlash -->
-      <div class="menu-card" id="btn-reset-progress">
-        <div class="card-title" id="reset-card-title" style="color: #ef4444;">🔄 Test natijalarini tozalash</div>
-        <div class="card-desc" id="reset-card-desc">Lokal xotiradagi barcha javoblarni tozalab, testlarni boshidan boshlash</div>
+        <!-- Qayta boshlash -->
+        <div class="menu-card featured-card" id="btn-reset-progress">
+          <div class="card-title" id="reset-card-title" style="color: #ef4444;">🔄 Test natijalarini tozalash</div>
+          <div class="card-desc" id="reset-card-desc">Lokal xotiradagi barcha javoblarni tozalab, testlarni boshidan boshlash</div>
+        </div>
       </div>
     </div>
 
@@ -298,7 +300,7 @@
         <p id="search-view-subtitle">Barcha savollar va dalillar ichidan istalgan mavzuni toping</p>
       </div>
       <input type="text" id="search-input" class="search-input-box" placeholder="Masalan: g'arar, ijara, mudoraba, murobaha...">
-      <div id="search-results"></div>
+      <div id="search-results" class="search-results-grid"></div>
     </div>
 
     <!-- Bottom Navigation Bar -->

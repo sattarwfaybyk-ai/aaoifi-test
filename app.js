@@ -844,24 +844,32 @@ document.addEventListener("DOMContentLoaded", () => {
       btn.type = "button";
       btn.className = "option-btn";
 
+      let statusSymbol = "";
       if (hasAnswered) {
         btn.classList.add("locked");
         if (!q.correct_option) {
           if (letter === savedAnswer) {
             btn.classList.add("selected-neutral");
+            statusSymbol = "•";
           } else {
             btn.classList.add("dimmed");
           }
         } else if (letter === q.correct_option) {
           btn.classList.add("correct");
+          statusSymbol = "✓";
         } else if (letter === savedAnswer && letter !== q.correct_option) {
           btn.classList.add("wrong");
+          statusSymbol = "✕";
         } else {
           btn.classList.add("dimmed");
         }
       }
 
-      btn.innerHTML = `<span class="option-letter">${letter.toUpperCase()})</span> <span>${text}</span>`;
+      btn.innerHTML = `
+        <span class="option-letter">${letter.toUpperCase()})</span>
+        <span class="option-text-body">${text}</span>
+        <span class="option-status-icon" aria-hidden="true">${statusSymbol}</span>
+      `;
 
       btn.addEventListener("click", () => {
         if (!state.userAnswers[q.id]) {
@@ -899,16 +907,20 @@ document.addEventListener("DOMContentLoaded", () => {
     buttons.forEach((btn, idx) => {
       btn.classList.add("locked");
       const optLetter = availableLetters[idx] || ["a", "b", "c", "d"][idx];
+      const iconEl = btn.querySelector(".option-status-icon");
       if (!q.correct_option) {
         if (optLetter === letter) {
           btn.classList.add("selected-neutral");
+          if (iconEl) iconEl.textContent = "•";
         } else {
           btn.classList.add("dimmed");
         }
       } else if (optLetter === q.correct_option) {
         btn.classList.add("correct");
+        if (iconEl) iconEl.textContent = "✓";
       } else if (optLetter === letter && letter !== q.correct_option) {
         btn.classList.add("wrong");
+        if (iconEl) iconEl.textContent = "✕";
       } else {
         btn.classList.add("dimmed");
       }
@@ -986,14 +998,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const item = document.createElement("div");
       item.className = "standard-item";
       item.innerHTML = `
-        <div style="display:flex; align-items:center; gap: 12px;">
+        <div class="standard-tile-top">
           <span class="standard-code">${st.code}</span>
-          <div>
-            <div style="font-weight: 700; font-size: 15px;">${st.title}</div>
-            <div style="font-size: 12px; color: var(--text-muted);">${t.questionsCount(st.question_count || 0)}</div>
-          </div>
+          <span class="standard-count-pill">${t.questionsCount(st.question_count || 0)}</span>
         </div>
-        <div style="color: var(--accent-emerald); font-weight: bold; white-space: nowrap;">${t.startStandard}</div>
+        <div class="standard-tile-title">${st.title}</div>
+        <div class="standard-tile-footer">
+          <span class="standard-tile-cta">${t.startStandard}</span>
+        </div>
       `;
       item.addEventListener("click", () => {
         startQuiz(st.id);
@@ -1100,13 +1112,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const card = document.createElement("div");
       card.className = "mock-card";
       card.innerHTML = `
-        <div>
-          <div class="mock-number">${t.mockCardTitle(i)}</div>
-          <div style="font-size:13px; color:var(--text-muted); margin-top:3px;">
-            ${t.mockCardDesc}
-          </div>
+        <div class="mock-tile-top">
+          <span class="standard-code">#${i}</span>
+          <span class="standard-count-pill">⏱️ CPSS</span>
         </div>
-        <button type="button" class="btn-primary-gold" style="width:auto; padding:8px 18px; font-size:13px;">
+        <div class="mock-number">${t.mockCardTitle(i)}</div>
+        <div class="mock-tile-desc">${t.mockCardDesc}</div>
+        <button type="button" class="btn-primary-gold mock-tile-btn">
           ${t.mockStartBtn}
         </button>
       `;
@@ -1143,17 +1155,16 @@ document.addEventListener("DOMContentLoaded", () => {
              (item.options && Object.values(item.options).some(v => v && v.toLowerCase().includes(q)));
     });
 
-    searchResults.innerHTML = `<p style='color:var(--text-muted); margin-bottom:15px;'>${t.foundCount(matches.length)}</p>`;
+    searchResults.innerHTML = `<p class="search-count-banner">${t.foundCount(matches.length)}</p>`;
 
     matches.slice(0, 50).forEach((item) => {
       const card = document.createElement("div");
-      card.className = "standard-item";
-      card.style.marginBottom = "10px";
+      card.className = "standard-item search-result-card";
       card.innerHTML = `
-        <div>
-          <span class="quiz-standard-badge">${t.stdWord} ${item.standard_code || '?'}: ${item.standard_title || ''}</span>
-          <div style="font-weight: 600; font-size: 14px; margin-top: 5px;">${item.question_text}</div>
+        <div class="standard-tile-top">
+          <span class="quiz-standard-badge" style="margin-bottom:0;">${t.stdWord} ${item.standard_code || '?'}: ${item.standard_title || ''}</span>
         </div>
+        <div class="search-result-text">${item.question_text}</div>
       `;
       card.addEventListener("click", () => {
         const targetIndex = allQuestions.findIndex(x => x.id === item.id);
