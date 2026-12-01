@@ -98,6 +98,18 @@ document.addEventListener("DOMContentLoaded", () => {
       chipExplainDiff: "⚖️ Гарар и Риба",
       aiPlaceholder: "Задайте вопрос или введите термин...",
       searchBtnAria: "Поиск",
+      aiFabLabel: "🤖 AAOIFI AI Наставник",
+      aiDrawerTitle: "AAOIFI Шариатский Наставник",
+      aiSettingsTitle: "Настройки API",
+      aiCloseTitle: "Закрыть",
+      themeLightTitle: "Светлая тема",
+      themeDarkTitle: "Темная тема",
+      modalTitle: "🔑 Настройки OpenRouter API",
+      modalDesc: "Введите ваш ключ OpenRouter API для работы AI-помощника. Ключ хранится только локально в вашем браузере.",
+      modalKeyLabel: "Ключ OpenRouter API:",
+      modalModelLabel: "Модель AI:",
+      modalCancelBtn: "Отмена",
+      modalSaveBtn: "Сохранить",
       aiWelcomeHtml: (cnt) => `Ассаляму алейкум! Я ваш личный AI-консультант по шариатским стандартам AAOIFI и исламским финансам.<br><br>Я отвечаю на основе <strong>официальных далилей к ${cnt} вопросам</strong>, <strong>стандартов 1–61</strong> и <strong>вашей библиотеки книг</strong>.`
     },
     uz: {
@@ -192,6 +204,18 @@ document.addEventListener("DOMContentLoaded", () => {
       chipExplainDiff: "⚖️ G'arar va Ribo farqi",
       aiPlaceholder: "Savol yoki atamani yozing...",
       searchBtnAria: "Qidiruv",
+      aiFabLabel: "🤖 AAOIFI AI Ustoz",
+      aiDrawerTitle: "AAOIFI Shariat Ustozi",
+      aiSettingsTitle: "API Sozlamalari",
+      aiCloseTitle: "Yopish",
+      themeLightTitle: "Kunduzgi yorqin rejim",
+      themeDarkTitle: "Tungi qorong'i rejim",
+      modalTitle: "🔑 OpenRouter API Sozlamasi",
+      modalDesc: "AI yordamchi to'liq ishlashi uchun OpenRouter API kalitingizni kiriting. Kalit faqat sizning kompyuteringizda lokal saqlanadi.",
+      modalKeyLabel: "OpenRouter API Kalit:",
+      modalModelLabel: "AI Model:",
+      modalCancelBtn: "Bekor qilish",
+      modalSaveBtn: "Saqlash",
       aiWelcomeHtml: (cnt) => `Assalomu alaykum! Men AAOIFI Shariat standartlari va Islom moliyasi bo‘yicha shaxsiy AI maslahatchisiman.<br><br>Ushbu ilovadagi <strong>${cnt} ta savolning rasmiy manbalari</strong>, <strong>1–61 standartlar</strong> va <strong>kutubxonangizdagi kitoblar</strong> asosida har qanday savolingizga javob beraman!`
     },
     ar: {
@@ -286,6 +310,18 @@ document.addEventListener("DOMContentLoaded", () => {
       chipExplainDiff: "⚖️ الفرق بين الغرر والربا",
       aiPlaceholder: "اكتب سؤالك أو المصطلح...",
       searchBtnAria: "بحث",
+      aiFabLabel: "🤖 المعلم الذكي لأيوفي",
+      aiDrawerTitle: "المستشار الشرعي الذكي (أيوفي)",
+      aiSettingsTitle: "إعدادات API",
+      aiCloseTitle: "إغلاق",
+      themeLightTitle: "الوضع النهاري",
+      themeDarkTitle: "الوضع الليلي",
+      modalTitle: "🔑 إعدادات OpenRouter API",
+      modalDesc: "أدخل مفتاح OpenRouter API لتفعيل المساعد الذكي. يُحفظ المفتاح محليًا في متصفحك فقط.",
+      modalKeyLabel: "مفتاح OpenRouter API:",
+      modalModelLabel: "نموذج الذكاء الاصطناعي:",
+      modalCancelBtn: "إلغاء",
+      modalSaveBtn: "حفظ",
       aiWelcomeHtml: (cnt) => `السلام عليكم! أنا مستشارك الذكي المتخصص في المعايير الشرعية لهيئة أيوفي (AAOIFI) والمالية الإسلامية.<br><br>أجيبك اعتمادًا على <strong>الأدلة الشرعية الرسمية لـ ${cnt} سؤالًا</strong>، و<strong>المعايير 1–61</strong>، و<strong>مكتبة الكتب المحمّلة</strong>.`
     },
     en: {
@@ -380,6 +416,18 @@ document.addEventListener("DOMContentLoaded", () => {
       chipExplainDiff: "⚖️ Gharar vs Riba",
       aiPlaceholder: "Type a question or term...",
       searchBtnAria: "Search",
+      aiFabLabel: "🤖 AAOIFI AI Tutor",
+      aiDrawerTitle: "AAOIFI Shariah AI Tutor",
+      aiSettingsTitle: "API Settings",
+      aiCloseTitle: "Close",
+      themeLightTitle: "Light mode",
+      themeDarkTitle: "Dark mode",
+      modalTitle: "🔑 OpenRouter API Settings",
+      modalDesc: "Enter your OpenRouter API key for the AI assistant. Your key is stored locally in your browser only.",
+      modalKeyLabel: "OpenRouter API Key:",
+      modalModelLabel: "AI Model:",
+      modalCancelBtn: "Cancel",
+      modalSaveBtn: "Save",
       aiWelcomeHtml: (cnt) => `Assalamu alaikum! I am your personal AI advisor on AAOIFI Shariah Standards and Islamic Finance.<br><br>I answer your questions based on <strong>official rulings for ${cnt} questions</strong>, <strong>Standards 1–61</strong>, and <strong>your loaded books library</strong>.`
     }
   };
@@ -581,8 +629,8 @@ document.addEventListener("DOMContentLoaded", () => {
     state.selectedFilterStandard = null;
     state.userAnswers = JSON.parse(localStorage.getItem(`aaoifi_answers_${lang}`) || "{}");
 
-    // Update active lang button
-    document.querySelectorAll(".lang-btn[data-lang]").forEach(b => {
+    // Update active lang button (both top bar and profile)
+    document.querySelectorAll(".lang-btn[data-lang], .top-lang-btn[data-lang]").forEach(b => {
       b.classList.toggle("active", b.dataset.lang === lang);
     });
 
@@ -704,8 +752,28 @@ document.addEventListener("DOMContentLoaded", () => {
     if (searchTitle) searchTitle.textContent = t.searchViewTitle;
     if (searchSub) searchSub.textContent = t.searchViewSubtitle(allQuestions.length);
     searchInput.placeholder = t.searchPlaceholder;
+    if (!searchInput.value.trim()) {
+      searchResults.innerHTML = `<p class="search-count-banner" style="padding:12px 0;">${t.searchPlaceholder}</p>`;
+    }
 
-    // AI chips & input
+    // Theme button tooltips
+    const pillLight = document.getElementById("pill-theme-light");
+    const pillDark = document.getElementById("pill-theme-dark");
+    if (pillLight) pillLight.title = t.themeLightTitle;
+    if (pillDark) pillDark.title = t.themeDarkTitle;
+
+    // AI FAB, drawer, chips, modal & input
+    setElText("ai-fab-label", t.aiFabLabel);
+    setElText("ai-drawer-title", t.aiDrawerTitle);
+    if (aiSettingsBtn) aiSettingsBtn.title = t.aiSettingsTitle;
+    if (aiCloseBtn) aiCloseBtn.title = t.aiCloseTitle;
+    setElText("modal-title", t.modalTitle);
+    setElText("modal-desc", t.modalDesc);
+    setElText("modal-key-label", t.modalKeyLabel);
+    setElText("modal-model-label", t.modalModelLabel);
+    setElText("modal-cancel-btn", t.modalCancelBtn);
+    setElText("modal-save-btn", t.modalSaveBtn);
+
     if (chipExplainQ) chipExplainQ.textContent = t.chipExplainQ;
     if (chipExplainStd) chipExplainStd.textContent = t.chipExplainStd;
     if (chipExplainDiff) chipExplainDiff.textContent = t.chipExplainDiff;
@@ -1184,7 +1252,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 9. PROFIL & LANGUAGES
   // ==========================================
 
-  document.querySelectorAll(".lang-btn[data-lang]").forEach(btn => {
+  document.querySelectorAll(".lang-btn[data-lang], .top-lang-btn[data-lang]").forEach(btn => {
     btn.addEventListener("click", () => {
       const lang = btn.dataset.lang;
       if (["uz", "ru", "ar", "en"].includes(lang)) {

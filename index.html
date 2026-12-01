@@ -12,34 +12,42 @@
 <body>
   <div class="app-container">
 
-    <!-- ==================== VIEW 1: HOME (Bosh sahifa) ==================== -->
-    <div id="view-home">
-      <!-- Top Header -->
-      <div class="top-header">
-        <div class="user-status">
-          <div class="avatar-badge">✦</div>
-          <div class="user-meta">
-            <span class="user-name">AL-MEEZAN ELITE</span>
-            <span class="user-role" id="home-exam-date">CPSS imtihonigacha 11 kun</span>
-          </div>
-        </div>
-        <div class="header-right">
-          <!-- 2-Segment Dual Pill Theme Switcher -->
-          <div class="theme-switch-pill" id="theme-switch-wrap">
-            <button type="button" class="theme-pill-btn" id="pill-theme-light" title="Kunduzgi yorqin rejim">
-              <span>☀️</span>
-              <span id="label-theme-light">Kunduz</span>
-            </button>
-            <button type="button" class="theme-pill-btn active" id="pill-theme-dark" title="Tungi qorong'i rejim">
-              <span>🌙</span>
-              <span id="label-theme-dark">Kecha</span>
-            </button>
-          </div>
-          <button type="button" class="header-btn" id="btn-search-top" aria-label="Qidiruv">
-            <span>🔍</span>
-          </button>
+    <!-- Global Top Header (Always visible on all views) -->
+    <div class="top-header">
+      <div class="user-status">
+        <div class="avatar-badge">✦</div>
+        <div class="user-meta">
+          <span class="user-name">AL-MEEZAN ELITE</span>
+          <span class="user-role" id="home-exam-date">CPSS imtihonigacha 11 kun</span>
         </div>
       </div>
+      <div class="header-right">
+        <!-- Quick Language Switcher -->
+        <div class="top-lang-pill" id="top-lang-switch" role="group" aria-label="Language">
+          <button type="button" class="top-lang-btn" data-lang="uz" title="O'zbekcha">UZ</button>
+          <button type="button" class="top-lang-btn" data-lang="ru" title="Русский">RU</button>
+          <button type="button" class="top-lang-btn" data-lang="ar" title="العربية">AR</button>
+          <button type="button" class="top-lang-btn" data-lang="en" title="English">EN</button>
+        </div>
+        <!-- 2-Segment Dual Pill Theme Switcher -->
+        <div class="theme-switch-pill" id="theme-switch-wrap">
+          <button type="button" class="theme-pill-btn" id="pill-theme-light" title="Light mode">
+            <span>☀️</span>
+            <span id="label-theme-light">Kunduz</span>
+          </button>
+          <button type="button" class="theme-pill-btn active" id="pill-theme-dark" title="Dark mode">
+            <span>🌙</span>
+            <span id="label-theme-dark">Kecha</span>
+          </button>
+        </div>
+        <button type="button" class="header-btn" id="btn-search-top" aria-label="Search">
+          <span>🔍</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== VIEW 1: HOME (Bosh sahifa) ==================== -->
+    <div id="view-home">
 
       <!-- Brand Title -->
       <div class="app-title-section">
@@ -109,10 +117,10 @@
         <div class="menu-card" id="card-error-bank">
           <div class="card-top">
             <div class="card-icon">🔄</div>
-            <span class="badge-counter" id="home-error-badge">15</span>
+            <span class="badge-counter" id="home-error-badge">0</span>
           </div>
           <div class="card-title">Xatolar Banki & Tahlil</div>
-          <div class="card-desc"><span id="home-error-desc">15 ta xato</span> ustida ishlash va qayta ko'rish</div>
+          <div class="card-desc" id="home-error-desc">0</div>
         </div>
 
         <!-- Imtihon kunlari -->
@@ -336,7 +344,7 @@
   <!-- FLOATING AI BUTTON -->
   <button type="button" class="ai-fab-btn" id="ai-fab">
     <div class="ai-pulse-dot"></div>
-    <span>🤖 AAOIFI AI Ustoz</span>
+    <span id="ai-fab-label">🤖 AAOIFI AI Ustoz</span>
   </button>
 
   <!-- AI CHAT DRAWER -->
@@ -344,11 +352,11 @@
     <div class="ai-header">
       <div class="ai-header-title">
         <span>🤖</span>
-        <span>AAOIFI Shariat Ustozi</span>
+        <span id="ai-drawer-title">AAOIFI Shariat Ustozi</span>
       </div>
       <div class="ai-header-actions">
-        <button type="button" class="ai-btn-icon" id="ai-settings-btn" title="API Sozlamalari">⚙️</button>
-        <button type="button" class="ai-btn-icon" id="ai-close-btn" title="Yopish">✕</button>
+        <button type="button" class="ai-btn-icon" id="ai-settings-btn" title="API Settings">⚙️</button>
+        <button type="button" class="ai-btn-icon" id="ai-close-btn" title="Close">✕</button>
       </div>
     </div>
 
@@ -383,15 +391,15 @@
   <!-- API KEY SETTINGS MODAL -->
   <div class="modal-overlay" id="settings-modal">
     <div class="modal-card">
-      <h3>🔑 OpenRouter API Sozlamasi</h3>
-      <p>
+      <h3 id="modal-title">🔑 OpenRouter API Sozlamasi</h3>
+      <p id="modal-desc">
         AI yordamchi to'liq ishlashi uchun OpenRouter API kalitingizni kiriting. Kalit faqat sizning kompyuteringizda lokal saqlanadi.
       </p>
 
-      <label style="font-size: 12px; font-weight: bold; color: var(--accent-emerald); display: block; margin-bottom: 6px;">OpenRouter API Kalit:</label>
+      <label id="modal-key-label" style="font-size: 12px; font-weight: bold; color: var(--accent-emerald); display: block; margin-bottom: 6px;">OpenRouter API Kalit:</label>
       <input type="password" id="modal-api-key" class="modal-input" placeholder="sk-or-v1-...">
 
-      <label style="font-size: 12px; font-weight: bold; color: var(--accent-emerald); display: block; margin-bottom: 6px;">AI Model:</label>
+      <label id="modal-model-label" style="font-size: 12px; font-weight: bold; color: var(--accent-emerald); display: block; margin-bottom: 6px;">AI Model:</label>
       <input type="text" id="modal-model-name" class="modal-input" value="openrouter/free" placeholder="openrouter/free">
 
       <div class="modal-actions">
