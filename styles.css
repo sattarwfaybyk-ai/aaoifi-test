@@ -1661,3 +1661,110 @@ body.theme-light .modal-title,
 body.theme-light .modal-card h3 {
   color: #855905 !important;
 }
+
+/* Standard list items created dynamically in app.js */
+.standard-item {
+  background: var(--card-glass);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 18px 22px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: var(--card-shadow);
+}
+
+.standard-item:hover {
+  background: var(--card-glass-hover);
+  border-color: var(--card-border-gold);
+  transform: translateX(4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.standard-code {
+  background: rgba(212, 175, 55, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--text-gold);
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+body.theme-light .standard-item {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(203, 213, 225, 0.8) !important;
+  box-shadow: 0 10px 30px rgba(180, 150, 90, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+}
+
+body.theme-light .standard-item:hover {
+  background: #ffffff !important;
+  border-color: rgba(212, 175, 55, 0.6) !important;
+}
+
+/* Neutral selected state when a question has no official key */
+.option-btn.selected-neutral {
+  background: rgba(212, 175, 55, 0.16) !important;
+  border-color: var(--gold-primary) !important;
+  color: var(--text-main) !important;
+}
+
+.option-btn.selected-neutral .option-letter {
+  background: var(--gold-primary);
+  color: #07090e;
+  border-color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   RTL SUPPORT FOR ARABIC (dir="rtl")
+   ========================================================================== */
+[dir="rtl"] body {
+  font-family: 'Cairo', 'Noto Naskh Arabic', 'Tahoma', var(--font-main);
+}
+
+[dir="rtl"] .option-btn {
+  text-align: right;
+}
+
+[dir="rtl"] .quiz-question-text,
+[dir="rtl"] .dalil-body,
+[dir="rtl"] .vocab-card,
+[dir="rtl"] .standard-item,
+[dir="rtl"] .mock-card,
+[dir="rtl"] .menu-card,
+[dir="rtl"] .ai-msg {
+  text-align: right;
+}
+
+[dir="rtl"] .standard-item:hover,
+[dir="rtl"] .standard-item-card:hover {
+  transform: translateX(-4px);
+}
+
+[dir="rtl"] .card-arrow,
+[dir="rtl"] .menu-card:hover .card-arrow {
+  transform: scaleX(-1);
+}
+
+[dir="rtl"] .ai-drawer {
+  right: auto;
+  left: 24px;
+}
+
+@media (max-width: 600px) {
+  [dir="rtl"] .ai-drawer {
+    left: 0;
+    right: 0;
+  }
+}
